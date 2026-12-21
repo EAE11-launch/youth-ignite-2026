@@ -439,7 +439,6 @@ const SCHEDULE_DATA = [
 const state = {
   day: 'day1',
   filter: 'all',
-  query: '',
   expandAll: false,
   liveSlotId: null,
 };
@@ -448,7 +447,6 @@ const els = {
   tabs: Array.from(document.querySelectorAll('.day-btn')),
   chips: Array.from(document.querySelectorAll('.chip')),
   jumpLinks: Array.from(document.querySelectorAll('[data-jump-day]')),
-  searchInput: document.getElementById('search-input'),
   expandAllBtn: document.getElementById('expand-all-btn'),
   panel: document.getElementById('schedule-panel'),
   statusPill: document.getElementById('camp-status-pill'),
@@ -586,34 +584,10 @@ function matchesFilter(item) {
   return item.category === state.filter;
 }
 
-function matchesSearch(item) {
-  const q = state.query.trim().toLowerCase();
-  if (!q) return true;
-
-  const haystack = [
-    item.time,
-    item.title,
-    item.subtitle,
-    item.categoryLabel,
-    item.audience || '',
-    item.hosts || '',
-    item.prayerRoom || '',
-    item.smallGroup || '',
-    ...(item.speakers || []),
-    ...(item.flow || []),
-    ...(item.questions || []),
-    ...(item.songs ? item.songs.map((s) => `${s.title} ${s.artist} ${s.role}`) : []),
-  ]
-    .join(' ')
-    .toLowerCase();
-
-  return haystack.includes(q);
-}
-
 function renderCard(item) {
   const isLive = item.id === state.liveSlotId;
   const hasDetails = Boolean(item.flow || item.songs || item.questions);
-  const shouldOpen = state.expandAll || Boolean(state.query.trim()) || Boolean(item.openByDefault && state.day !== 'all');
+  const shouldOpen = state.expandAll || Boolean(item.openByDefault && state.day !== 'all');
 
   const metaPills = [];
 
@@ -733,9 +707,7 @@ function renderSchedule() {
   const renderedDays = [];
 
   for (const dayObj of daysToShow) {
-    const visibleItems = dayObj.items.filter(
-      (item) => matchesFilter(item) && matchesSearch(item)
-    );
+    const visibleItems = dayObj.items.filter((item) => matchesFilter(item));
     if (!visibleItems.length) continue;
 
     renderedDays.push(`
@@ -758,16 +730,14 @@ function renderSchedule() {
     els.panel.innerHTML = `
       <div class="empty-state">
         <h3>No matching schedule items</h3>
-        <p>Try clearing your search or switching to “All Days” to browse the full 3-day camp schedule.</p>
-        <button type="button" class="btn-outline" id="reset-filters-btn">Reset Filters</button>
+        <p>Try resetting the filter or switching to “All Days” to browse the full 3-day camp schedule.</p>
+        <button type="button" class="btn-outline" id="reset-filters-btn">Show All</button>
       </div>
     `;
     const resetBtn = document.getElementById('reset-filters-btn');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         state.filter = 'all';
-        state.query = '';
-        els.searchInput.value = '';
         syncFilterUI();
         renderSchedule();
       });
@@ -841,22 +811,6 @@ function bindEvents() {
       syncFilterUI();
       renderSchedule();
     });
-  });
-
-  // Instant search
-  els.searchInput.addEventListener('input', (e) => {
-    state.query = e.target.value;
-    if (state.query.trim() && state.day !== 'all') {
-      // Keep current day if it has matches, else automatically expand search across all days
-      const currentDayObj = SCHEDULE_DATA.find((d) => d.id === state.day);
-      const hasMatchInDay =
-        currentDayObj && currentDayObj.items.some((i) => matchesFilter(i) && matchesSearch(i));
-      if (!hasMatchInDay) {
-        state.day = 'all';
-        syncTabUI();
-      }
-    }
-    renderSchedule();
   });
 
   // Expand / Collapse all details

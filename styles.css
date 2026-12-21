@@ -777,7 +777,7 @@ body {
 }
 
 /* ==========================================================================
-   SCHEDULE CONTROLS DOCK (TABS, FILTERS, SEARCH)
+   SCHEDULE CONTROLS DOCK (TABS & FILTERS)
    ========================================================================== */
 
 .schedule-wrap {
@@ -950,42 +950,8 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 250px;
+  flex: 0 0 auto;
   justify-content: flex-end;
-}
-
-.search-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1 1 180px;
-  max-width: 280px;
-  padding: 7px 13px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(4, 6, 9, 0.72);
-  color: var(--text-muted);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-box:focus-within {
-  border-color: rgba(8, 196, 232, 0.65);
-  box-shadow: 0 0 0 3px rgba(8, 196, 232, 0.14);
-  color: var(--cyan-bright);
-}
-
-.search-box input {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #ffffff;
-  font-family: var(--font-body);
-  font-size: 13px;
-}
-
-.search-box input::placeholder {
-  color: var(--text-muted);
 }
 
 .expand-btn {
@@ -1882,10 +1848,7 @@ body {
 
   .toolbar-actions {
     width: 100%;
-  }
-
-  .search-box {
-    max-width: none;
+    justify-content: flex-start;
   }
 
   .timeline {
