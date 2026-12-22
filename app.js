@@ -457,6 +457,8 @@ const els = {
   openVerseNav: document.getElementById('open-verse-nav'),
   closeVerseBtn: document.getElementById('close-verse-btn'),
   printBtn: document.getElementById('print-btn'),
+  scheduleSection: document.getElementById('schedule'),
+  backToTopBtn: document.getElementById('back-to-top'),
 };
 
 /* ==========================================================================
@@ -770,16 +772,22 @@ function syncFilterUI() {
   });
 }
 
-function selectDay(dayId) {
+function selectDay(dayId, shouldScroll = false) {
   state.day = dayId;
   syncTabUI();
   renderSchedule();
+  if (shouldScroll && els.scheduleSection) {
+    const rect = els.scheduleSection.getBoundingClientRect();
+    if (rect.top < 0) {
+      els.scheduleSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 }
 
 function bindEvents() {
   // Day tabs click + keyboard navigation
   els.tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => selectDay(tab.dataset.day));
+    tab.addEventListener('click', () => selectDay(tab.dataset.day, true));
 
     tab.addEventListener('keydown', (e) => {
       let nextIdx = null;
@@ -810,6 +818,7 @@ function bindEvents() {
       state.filter = chip.dataset.filter;
       syncFilterUI();
       renderSchedule();
+      chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     });
   });
 
@@ -855,6 +864,19 @@ function bindEvents() {
       els.verseDialog.close();
     }
   });
+
+  // Back-to-top floating button
+  if (els.backToTopBtn) {
+    const toggleBackToTop = () => {
+      els.backToTopBtn.hidden = window.scrollY < 380;
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+
+    els.backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 }
 
 /* ==========================================================================
