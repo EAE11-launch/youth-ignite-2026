@@ -568,9 +568,9 @@ function updateLiveStatus(autoSelectDay = false) {
     const days = Math.floor(diffSec / 86400);
     const hours = Math.floor((diffSec % 86400) / 3600);
     const mins = Math.floor((diffSec % 3600) / 60);
-    els.statusText.textContent = `OFFICIAL DELEGATE SCHEDULE · STARTS IN ${days}D ${hours}H ${mins}M`;
+    els.statusText.textContent = `OFFICIAL STAFF SCHEDULE · STARTS IN ${days}D ${hours}H ${mins}M`;
   } else if (nowUtcMs > campEndMs) {
-    els.statusText.textContent = 'YOUTH IGNITE 2026 · OFFICIAL DELEGATE SCHEDULE';
+    els.statusText.textContent = 'YOUTH IGNITE 2026 · OFFICIAL STAFF SCHEDULE';
   }
 }
 
