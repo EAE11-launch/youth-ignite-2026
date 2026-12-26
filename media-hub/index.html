@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div class="poster-bg" aria-hidden="true">
@@ -119,7 +119,6 @@
         <a
           class="big-btn big-btn--vids"
           href="https://drive.google.com/drive/folders/1owcn4ECl-QCqmMU_BLcYJdtkh7zEI6YT?usp=sharing"
-          data-drive-folder="1owcn4ECl-QCqmMU_BLcYJdtkh7zEI6YT"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -131,7 +130,7 @@
           </span>
           <span class="btn-text">
             <span class="btn-title">Vids.YI Folder</span>
-            <span class="btn-sub">Opens in Drive app &bull; Reels outro &amp; event videos</span>
+            <span class="btn-sub">Grab IG Reels Portrait Outro &amp; event videos</span>
           </span>
           <span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </a>
@@ -139,7 +138,6 @@
         <a
           class="big-btn big-btn--upload"
           href="https://drive.google.com/drive/folders/1owcn4ECl-QCqmMU_BLcYJdtkh7zEI6YT?usp=sharing"
-          data-drive-folder="1owcn4ECl-QCqmMU_BLcYJdtkh7zEI6YT"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -152,19 +150,10 @@
           </span>
           <span class="btn-text">
             <span class="btn-title">Upload to Vids.YI</span>
-            <span class="btn-sub">Opens directly in your Google Drive app to upload</span>
+            <span class="btn-sub">Upload clips, photos &amp; edits to Vids.YI Drive</span>
           </span>
           <span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </a>
-      </div>
-
-      <div class="trust-note" role="note">
-        <svg class="trust-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <p>
-          <strong>Quick heads-up:</strong> Tapping <strong>Vids.YI</strong> opens our shared <strong>Google Drive</strong> folder directly. Everything stays on Google Drive and nothing is saved on this page.
-        </p>
       </div>
     </section>
 
@@ -300,55 +289,10 @@
     </footer>
   </main>
 
-  <!-- Friendly Google Drive Handoff Modal -->
-  <div class="drive-modal-backdrop" id="drive-safe-modal" role="dialog" aria-modal="true" aria-labelledby="drive-modal-title" hidden>
-    <div class="drive-modal-card">
-      <div class="drive-modal-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-        </svg>
-      </div>
-      <h3 id="drive-modal-title">OPENING VIDS.YI IN DRIVE</h3>
-      <p class="drive-modal-lead">
-        Hello guys! This will take you straight to our <strong>Vids.YI</strong> folder in <strong>Google Drive</strong> so you can grab outros or upload your clips &amp; photos easily.
-      </p>
-      <div class="drive-modal-assure">
-        Everything goes straight through your <strong>Google Drive</strong> app, so nothing gets sent to or stored on this page. If your phone asks <em>&ldquo;Open in Drive?&rdquo;</em>, just tap <strong>Open</strong>, or you can also tap <strong>Copy Link</strong> below!
-      </div>
-      <div class="drive-modal-actions">
-        <a
-          class="drive-modal-go"
-          id="drive-modal-go"
-          href="https://drive.google.com/drive/folders/1owcn4ECl-QCqmMU_BLcYJdtkh7zEI6YT?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>Open Google Drive</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-        <div class="drive-modal-sub-actions">
-          <button
-            type="button"
-            class="drive-modal-copy"
-            id="drive-modal-copy"
-            data-drive-copy="https://drive.google.com/drive/folders/1owcn4ECl-QCqmMU_BLcYJdtkh7zEI6YT?usp=sharing"
-          >
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>Copy Link</span>
-          </button>
-          <button type="button" class="drive-modal-cancel" id="drive-modal-cancel">Go Back</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" hidden>
     Copied!
   </div>
 
-  <script src="./hub.js?v=4"></script>
+  <script src="./hub.js?v=5"></script>
 </body>
 </html>
