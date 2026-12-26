@@ -1,8 +1,8 @@
-const CACHE_NAME = 'yi-staff-v1';
+const CACHE_NAME = 'yi-staff-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=3',
+  './styles.css?v=5',
   './app.js?v=4'
 ];
 

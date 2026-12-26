@@ -2316,3 +2316,427 @@ summary {
     color: #222222 !important;
   }
 }
+
+
+/* ==========================================================================
+   OBSIDIAN STUDIO EDITORIAL + LIQUID MIRROR GLASS OVERHAUL (v5)
+   Reverses AI-slop clichés: zero neon orbs, zero halftone corners, zero
+   rainbow gradients, crisp Swiss hairlines, Apple-grade liquid mirror buttons.
+   ========================================================================== */
+
+:root {
+  --bg: #090a0c;
+  --surface: #0e1014;
+  --surface-elevated: #13161c;
+  --text: #f4f5f7;
+  --text-muted: #9da4b2;
+  --text-dim: #6f7684;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-geo: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: #090a0c !important;
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% -10%, rgba(255, 255, 255, 0.055), transparent 72%),
+    linear-gradient(180deg, #0b0c10 0%, #090a0c 55%, #07080a 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--text) !important;
+  font-family: var(--font-body) !important;
+}
+
+/* Strip AI-slop ambient neon orbs, halftone dots, slashes & decorative watermarks */
+.poster-bg,
+.poster-glow,
+.poster-beam,
+.poster-slash,
+.poster-halftone,
+.poster-grain,
+.compass-layer,
+.title-laser {
+  display: none !important;
+}
+
+/* Calm frosted studio topbar */
+.topbar {
+  background: rgba(9, 10, 12, 0.78) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.brand-title,
+.brand-title strong {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em !important;
+  color: #f4f5f7 !important;
+}
+
+.topbar-link {
+  font-family: var(--font-body) !important;
+  color: #a1a7b3 !important;
+  border-radius: 999px !important;
+}
+
+.topbar-link:hover,
+.topbar-link:focus-visible {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Hero Restraint */
+.hero {
+  padding-top: 56px !important;
+  padding-bottom: 42px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.camp-badge {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: #cfd4de !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: none !important;
+}
+
+.camp-badge-dot {
+  background: #a1a7b3 !important;
+  box-shadow: none !important;
+}
+
+.camp-badge.is-live .camp-badge-dot {
+  background: #e86a2a !important;
+  box-shadow: 0 0 8px rgba(232, 106, 42, 0.7) !important;
+}
+
+.poster-stage {
+  padding: 18px 0 12px !important;
+}
+
+.poster-mmntm,
+.eyebrow-sub {
+  font-family: var(--font-mono) !important;
+  color: #a1a7b3 !important;
+  letter-spacing: 0.12em !important;
+  text-shadow: none !important;
+}
+
+.unstoppable-title {
+  font-family: 'Barlow Condensed', var(--font-display) !important;
+  filter: none !important;
+}
+
+.u-char,
+.u-char--first {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.5) !important;
+}
+
+.meta-strip {
+  background: rgba(255, 255, 255, 0.025) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+.meta-main,
+.meta-main--date {
+  font-family: var(--font-display) !important;
+  color: #ffffff !important;
+}
+
+.meta-sub {
+  font-family: var(--font-mono) !important;
+  color: #8c93a2 !important;
+}
+
+/* ==========================================================================
+   LIQUID MIRROR GLASS BUTTONS (ALL INTERACTIVE CONTROLS)
+   ========================================================================== */
+
+.btn-ignite,
+.btn-outline,
+.topbar-btn,
+.verse-trigger,
+.day-btn,
+.chip,
+.expand-btn,
+.back-to-top {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    color 0.22s ease !important;
+}
+
+.btn-ignite::before,
+.btn-outline::before,
+.topbar-btn::before,
+.verse-trigger::before,
+.expand-btn::before,
+.back-to-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 48%, transparent 56%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Primary Luminous Crystal Mirror Button */
+.btn-ignite {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.15) 100%) !important;
+  color: #ffffff !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3) !important;
+}
+
+.btn-ignite:hover,
+.btn-ignite:focus-visible {
+  transform: translateY(-2px) !important;
+  border-color: rgba(255, 255, 255, 0.58) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.2) 100%) !important;
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.62),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.94) !important;
+}
+
+/* Secondary Smoked Mirror Buttons */
+.btn-outline,
+.topbar-btn,
+.verse-trigger,
+.expand-btn,
+.back-to-top {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+  color: #e4e7ee !important;
+  font-family: var(--font-display) !important;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28) !important;
+}
+
+.btn-outline:hover,
+.topbar-btn:hover,
+.verse-trigger:hover,
+.expand-btn:hover,
+.back-to-top:hover {
+  color: #ffffff !important;
+  transform: translateY(-1.5px) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+.expand-btn[aria-pressed='true'] {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Controls Dock, Day Tabs & Filter Chips */
+.controls-dock {
+  background: rgba(14, 16, 20, 0.86) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+}
+
+.day-btn {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.day-btn::after {
+  display: none !important;
+}
+
+.day-btn:hover {
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+}
+
+.day-btn.is-active {
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.09) 100%) !important;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.72) !important;
+}
+
+.day-kicker,
+.day-btn--all .day-kicker {
+  font-family: var(--font-mono) !important;
+  color: #9da4b2 !important;
+}
+
+.day-btn.is-active .day-kicker,
+.day-btn.is-active .day-num,
+.day-btn.is-active .day-name {
+  color: #ffffff !important;
+}
+
+.chip {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  color: #b4bac6 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+.chip:hover {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.chip.is-active,
+.chip[data-filter='prayer'].is-active,
+.chip[data-filter='worship'].is-active,
+.chip[data-filter='session'].is-active {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.68) !important;
+}
+
+/* Clean Hairline Timetable Cards (Kill Colored Stripes & Neon Borders) */
+.day-heading-bar {
+  border-bottom: 1px solid var(--border-strong) !important;
+  padding-bottom: 14px !important;
+}
+
+.day-heading-tag {
+  font-family: var(--font-mono) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: #d6dae3 !important;
+}
+
+.day-heading-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.025em !important;
+}
+
+.timeline::before {
+  background: var(--border) !important;
+}
+
+.slot-card {
+  background: rgba(255, 255, 255, 0.022) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+.slot-card::before,
+.slot-card--session::before,
+.slot-card--worship::before,
+.slot-card--prayer::before {
+  display: none !important;
+}
+
+.slot-card:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--border-strong) !important;
+  transform: none !important;
+}
+
+.slot-card.is-live-now {
+  border-color: rgba(232, 106, 42, 0.55) !important;
+  background: rgba(232, 106, 42, 0.055) !important;
+}
+
+.slot-time {
+  font-family: var(--font-mono) !important;
+  font-size: 0.8rem !important;
+  color: #cfd4de !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.slot-cat,
+.slot-cat--session,
+.slot-cat--worship,
+.slot-cat--prayer {
+  font-family: var(--font-mono) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--border) !important;
+  color: #9da4b2 !important;
+}
+
+.slot-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.meta-pill,
+.meta-pill--speaker,
+.meta-pill--prayer,
+.meta-pill--group,
+.meta-pill--audience {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid var(--border) !important;
+  color: #c8cdd8 !important;
+}
+
+.reminder-card,
+.reminder-card--orange,
+.reminder-card--cyan {
+  background: rgba(255, 255, 255, 0.022) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+.reminder-icon,
+.reminder-card--orange .reminder-icon,
+.reminder-card--cyan .reminder-icon {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: #f4f5f7 !important;
+}
+
+.live-banner,
+.verse-dialog {
+  background: #101216 !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65) !important;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border) !important;
+  background: transparent !important;
+}

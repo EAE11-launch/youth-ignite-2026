@@ -3,26 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#05070A" />
-  <title>Youth Ignite 2026 — Simplified Schedule</title>
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#090A0C" />
+  <title>Simplified Schedule | Youth Ignite 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link id="gfonts" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link id="gfonts" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
-      --bg: #05070a;
-      --sheet: #090d13;
-      --surface: rgba(13, 19, 27, 0.88);
-      --row-alt: rgba(255, 255, 255, 0.028);
-      --row-hi: rgba(255, 107, 26, 0.09);
-      --orange: #ff6b1a;
-      --gold: #ffa454;
-      --cyan: #08c4e8;
-      --ice: #70e8ff;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --line: rgba(255, 255, 255, 0.09);
+      --bg: #090a0c;
+      --sheet: #0e1014;
+      --row-alt: rgba(255, 255, 255, 0.02);
+      --row-hi: rgba(255, 255, 255, 0.055);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f5f7;
+      --soft: #a1a7b3;
+      --dim: #707785;
+      --ember: #e86a2a;
+      --ice: #38bdf8;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
     *,
@@ -35,308 +38,288 @@
     body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -12%, rgba(255, 255, 255, 0.05), transparent 70%),
+        linear-gradient(180deg, #0b0c10 0%, #090a0c 60%, #07080a 100%);
       color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
-    /* Screen Wrapper */
     .page-wrap {
       min-height: 100vh;
-      padding: 20px 14px 40px;
+      padding: 24px 16px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      background:
-        radial-gradient(circle at 12% 88%, rgba(255, 107, 26, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(8, 196, 232, 0.14), transparent 42%),
-        var(--bg);
+      gap: 18px;
     }
 
-    /* Screen-only Top Action Bar */
+    /* Screen-only Top Bar */
     .action-bar {
       width: 100%;
       max-width: 816px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .bar-tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #cbd5e1;
-    }
-
-    .bar-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--orange), var(--cyan));
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--soft);
+      letter-spacing: 0.01em;
     }
 
     .bar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
+    /* Liquid Mirror Glass Buttons */
     .btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.15s, filter 0.15s, background 0.15s, border-color 0.15s;
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      transition:
+        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 56%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: -120%;
+      left: -65%;
+      width: 55%;
+      height: 340%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.24) 50%, transparent 100%);
+      transform: rotate(22deg) translateX(-140%);
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .btn:hover::after {
+      transform: rotate(22deg) translateX(420%);
+    }
+
+    .btn > * {
+      position: relative;
+      z-index: 1;
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: translateY(0.5px) scale(0.98);
     }
 
     .btn-primary {
-      background: linear-gradient(90deg, var(--orange), var(--gold) 48%, var(--cyan));
-      color: #05070a;
-      box-shadow: 0 8px 22px rgba(255, 107, 26, 0.22);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.14) 100%);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.76),
+        inset 0 -1px 4px rgba(0, 0, 0, 0.3);
     }
 
     .btn-primary:hover {
-      filter: brightness(1.07);
+      transform: translateY(-1.5px);
+      border-color: rgba(255, 255, 255, 0.56);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.31) 0%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0.18) 100%);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.92);
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
+      color: #dce0e8;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(8, 196, 232, 0.45);
+      color: #ffffff;
+      transform: translateY(-1.5px);
+      border-color: rgba(255, 255, 255, 0.32);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.56);
     }
 
-    /* 1-Page Camp Schedule Sheet (US Letter aspect proportion) */
+    /* 1-Page Swiss Editorial Schedule Sheet */
     .sheet {
-      position: relative;
       width: 100%;
       max-width: 816px;
-      background:
-        radial-gradient(ellipse 68% 42% at 0% 96%, rgba(255, 107, 26, 0.18), transparent 68%),
-        radial-gradient(ellipse 68% 42% at 100% 4%, rgba(8, 196, 232, 0.16), transparent 68%),
-        var(--sheet);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 16px;
-      overflow: hidden;
-      padding: 22px 26px 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: var(--sheet);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 26px 30px 20px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    .sheet::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3.5px;
-      background: linear-gradient(90deg, var(--orange), var(--gold) 45%, var(--cyan));
-    }
-
-    /* Subtle Camp Halftone Corners & Compass Watermark */
-    .halftone {
-      position: absolute;
-      width: 160px;
-      height: 120px;
-      background-size: 10px 10px;
-      pointer-events: none;
-      opacity: 0.28;
-      mask-image: radial-gradient(circle at center, black 10%, transparent 72%);
-      -webkit-mask-image: radial-gradient(circle at center, black 10%, transparent 72%);
-    }
-
-    .halftone-tr {
-      top: 4px;
-      right: 0;
-      background-image: radial-gradient(circle, var(--cyan) 1.3px, transparent 1.4px);
-    }
-
-    .halftone-bl {
-      bottom: 0;
-      left: 0;
-      background-image: radial-gradient(circle, var(--orange) 1.3px, transparent 1.4px);
-    }
-
-    .compass-wm {
-      position: absolute;
-      top: -42px;
-      right: -34px;
-      width: 230px;
-      height: 230px;
-      opacity: 0.14;
-      pointer-events: none;
-    }
-
-    /* Sheet Header */
     .sched-header {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      margin-bottom: 13px;
-    }
-
-    .brand-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      margin-bottom: 2px;
-    }
-
-    .momentum-svg {
-      width: 34px;
-      height: 21px;
-      flex-shrink: 0;
-    }
-
-    .sched-title {
-      margin: 0;
-      font-family: 'Barlow Condensed', system-ui, sans-serif;
-      font-weight: 900;
-      font-size: 2.05rem;
-      line-height: 0.96;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .sched-theme {
-      margin: 4px 0 4px;
-      font-family: 'Barlow Condensed', system-ui, sans-serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 1.08rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .sched-theme-accent {
-      color: var(--ice);
-    }
-
-    .sched-meta {
-      margin: 0;
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      letter-spacing: 0.03em;
-    }
-
-    .header-rule {
-      width: 220px;
-      height: 2px;
-      margin: 8px auto 0;
-      border-radius: 2px;
-      background: linear-gradient(90deg, transparent, var(--orange) 22%, var(--cyan) 78%, transparent);
-    }
-
-    /* Day Sections */
-    .days-stack {
-      position: relative;
-      z-index: 1;
       display: flex;
-      flex-direction: column;
-      gap: 11px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 14px;
     }
 
-    .day-block {
+    .header-left {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .momentum-svg {
+      width: 28px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .sched-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.65rem;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+    }
+
+    .sched-theme {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--soft);
+    }
+
+    .header-right {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--soft);
+      line-height: 1.5;
+    }
+
+    .header-right strong {
+      display: block;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Day Sections */
+    .days-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .day-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
     .day-head {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: baseline;
+      gap: 10px;
     }
 
     .day-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 5px;
-      font-family: 'Barlow Condensed', system-ui, sans-serif;
-      font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--dim);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: rgba(255, 107, 26, 0.18);
-      border: 1px solid rgba(255, 107, 26, 0.45);
-      color: #ffbe85;
-    }
-
-    .day-badge--cyan {
-      background: rgba(8, 196, 232, 0.16);
-      border-color: rgba(8, 196, 232, 0.45);
-      color: #8eeeff;
     }
 
     .day-title {
       margin: 0;
-      font-family: 'Barlow Condensed', system-ui, sans-serif;
-      font-weight: 800;
-      font-size: 1.12rem;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: -0.015em;
       color: #ffffff;
     }
 
-    /* Simple Camp Table */
+    /* Crisp Hairline Timetable */
     .sched-table {
       width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 9px;
-      overflow: hidden;
-      background: var(--surface);
+      border-collapse: collapse;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
       font-size: 0.76rem;
-      line-height: 1.32;
+      line-height: 1.34;
     }
 
     .sched-table thead th {
       text-align: left;
-      padding: 5.5px 11px;
-      font-family: 'Barlow Condensed', system-ui, sans-serif;
-      font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.67rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #ffffff;
-      background: linear-gradient(90deg, rgba(255, 107, 26, 0.34), rgba(14, 24, 38, 0.96) 36%, rgba(8, 196, 232, 0.28));
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--dim);
+      border-bottom: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.02);
     }
 
     .sched-table tbody td {
-      padding: 4.5px 11px;
+      padding: 4.5px 10px;
       border-bottom: 1px solid var(--line);
       vertical-align: middle;
     }
@@ -350,24 +333,26 @@
     }
 
     .sched-table tbody tr.is-highlight {
-      background: linear-gradient(90deg, rgba(255, 107, 26, 0.13), rgba(8, 196, 232, 0.06));
+      background: var(--row-hi);
     }
 
     .col-time {
-      width: 162px;
-      font-weight: 700;
-      color: var(--ice);
+      width: 158px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--soft);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
-      border-right: 1px solid var(--line);
     }
 
     .is-highlight .col-time {
-      color: var(--gold);
+      color: #ffffff;
+      font-weight: 600;
     }
 
     .col-activity {
-      color: #e5edf5;
+      color: #d8dce4;
     }
 
     .act-strong {
@@ -376,48 +361,54 @@
     }
 
     .act-sub {
-      color: #cbd5e1;
+      color: var(--soft);
       font-weight: 400;
     }
 
     /* Footer */
     .sched-footer {
-      position: relative;
-      z-index: 1;
-      margin-top: 11px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      color: var(--dim);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--muted);
     }
 
     .footer-verse {
-      color: var(--ice);
+      color: var(--soft);
     }
 
-    /* Mobile tweaks */
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .sheet {
-        padding: 18px 14px 16px;
-        border-radius: 14px;
+        padding: 20px 16px 16px;
+        border-radius: 16px;
       }
+
+      .sched-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-right {
+        text-align: left;
+      }
+
       .col-time {
-        width: 118px;
+        width: 112px;
         white-space: normal;
-        font-size: 0.72rem;
+        font-size: 0.68rem;
       }
-      .sched-table {
-        font-size: 0.76rem;
-      }
+
       .sched-table tbody td {
         padding: 6px 8px;
       }
+
       .action-bar {
         justify-content: center;
       }
@@ -435,6 +426,7 @@
         width: 8.5in;
         height: 11in;
         background: var(--sheet) !important;
+        background-image: none !important;
         overflow: hidden;
       }
 
@@ -456,7 +448,7 @@
         border: none;
         border-radius: 0;
         box-shadow: none;
-        padding: 0.34in 0.42in 0.28in;
+        padding: 0.34in 0.44in 0.28in;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -464,34 +456,32 @@
 
       .sched-header {
         margin-bottom: 10px;
-      }
-
-      .sched-title {
-        font-size: 2.02rem;
+        padding-bottom: 11px;
       }
 
       .days-stack {
-        gap: 14px;
+        gap: 12px;
         flex: 1;
         justify-content: space-evenly;
       }
 
       .sched-table {
-        font-size: 9.25pt;
+        font-size: 9pt;
         line-height: 1.28;
       }
 
       .sched-table thead th {
-        padding: 5.5px 11px;
-        font-size: 9.4pt;
+        padding: 5px 10px;
+        font-size: 7.5pt;
       }
 
       .sched-table tbody td {
-        padding: 4.8px 11px;
+        padding: 4.6px 10px;
       }
 
       .col-time {
-        width: 158px;
+        width: 156px;
+        font-size: 8.2pt;
       }
 
       .sched-footer {
@@ -503,15 +493,14 @@
 </head>
 <body>
   <div class="page-wrap">
-    <!-- Screen-only Download & Print Controls -->
+    <!-- Screen-only Liquid Mirror Controls -->
     <div class="action-bar">
       <div class="bar-tag">
-        <span class="bar-dot" aria-hidden="true"></span>
-        <span>Delegate Simplified Schedule &bull; 1 Page</span>
+        <span>Delegate Simplified Schedule &middot; 1 Page</span>
       </div>
       <div class="bar-actions">
         <a href="./YouthIgnite2026-Schedule.pdf" download="YouthIgnite2026-Schedule.pdf" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
@@ -529,49 +518,36 @@
       </div>
     </div>
 
-    <!-- Printable 1-Page Camp Schedule Sheet -->
+    <!-- 1-Page Camp Schedule Sheet -->
     <main class="sheet">
-      <div class="halftone halftone-tr" aria-hidden="true"></div>
-      <div class="halftone halftone-bl" aria-hidden="true"></div>
-      <svg class="compass-wm" viewBox="0 0 260 260" fill="none" aria-hidden="true">
-        <circle cx="130" cy="130" r="106" stroke="url(#wmG)" stroke-width="1.5" stroke-dasharray="6 6" />
-        <circle cx="130" cy="130" r="82" stroke="url(#wmG)" stroke-width="1" />
-        <polygon points="130,22 142,118 130,130 118,118" fill="#FF6B1A" />
-        <polygon points="238,130 142,142 130,130 142,118" fill="#08C4E8" />
-        <polygon points="130,238 118,142 130,130 142,142" fill="#70E8FF" />
-        <polygon points="22,130 118,118 130,130 118,142" fill="#CC4E12" />
-        <defs>
-          <linearGradient id="wmG" x1="20" y1="130" x2="240" y2="130" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#FF6B1A" />
-            <stop offset="1" stop-color="#08C4E8" />
-          </linearGradient>
-        </defs>
-      </svg>
-
       <header class="sched-header">
-        <div class="brand-row">
-          <svg class="momentum-svg" viewBox="0 0 68 42" fill="none" aria-hidden="true">
-            <rect x="9" y="4" width="31" height="21" rx="5.5" transform="skewX(-22) translate(10, 0)" stroke="#FF6B1A" stroke-width="3.6" />
-            <rect x="25" y="16" width="31" height="21" rx="5.5" transform="skewX(-22) translate(15, 0)" stroke="#08C4E8" stroke-width="3.6" />
-          </svg>
-          <h1 class="sched-title">YOUTH IGNITE 2026</h1>
+        <div class="header-left">
+          <div class="brand-row">
+            <svg class="momentum-svg" viewBox="0 0 68 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="9" y="4" width="31" height="21" rx="5.5" transform="skewX(-22) translate(10, 0)" stroke="#E86A2A" stroke-width="3.8" />
+              <rect x="25" y="16" width="31" height="21" rx="5.5" transform="skewX(-22) translate(15, 0)" stroke="#38BDF8" stroke-width="3.8" />
+            </svg>
+            <h1 class="sched-title">Youth Ignite 2026</h1>
+          </div>
+          <p class="sched-theme">Momentum in Motion: Unstoppable</p>
         </div>
-        <p class="sched-theme">Momentum in Motion: <span class="sched-theme-accent">Unstoppable</span></p>
-        <p class="sched-meta">December 28&ndash;30, 2026 &nbsp;|&nbsp; Shepherd&rsquo;s Palace, Candaba, Pampanga</p>
-        <div class="header-rule" aria-hidden="true"></div>
+        <div class="header-right">
+          <strong>December 28&ndash;30, 2026</strong>
+          <span>Shepherd's Palace, Candaba, Pampanga</span>
+        </div>
       </header>
 
       <div class="days-stack">
-        <!-- Day 1 -->
+        <!-- DAY 1 -->
         <section class="day-block" aria-labelledby="day1-heading">
           <div class="day-head">
-            <span class="day-badge">DAY 1</span>
-            <h2 id="day1-heading" class="day-title">December 28 (Monday)</h2>
+            <span class="day-badge">Day 01</span>
+            <h2 class="day-title" id="day1-heading">December 28 (Monday)</h2>
           </div>
           <table class="sched-table">
             <thead>
               <tr>
-                <th scope="col" class="col-time">Time</th>
+                <th scope="col">Time</th>
                 <th scope="col">Activity</th>
               </tr>
             </thead>
@@ -616,16 +592,16 @@
           </table>
         </section>
 
-        <!-- Day 2 -->
+        <!-- DAY 2 -->
         <section class="day-block" aria-labelledby="day2-heading">
           <div class="day-head">
-            <span class="day-badge day-badge--cyan">DAY 2</span>
-            <h2 id="day2-heading" class="day-title">December 29 (Tuesday)</h2>
+            <span class="day-badge">Day 02</span>
+            <h2 class="day-title" id="day2-heading">December 29 (Tuesday)</h2>
           </div>
           <table class="sched-table">
             <thead>
               <tr>
-                <th scope="col" class="col-time">Time</th>
+                <th scope="col">Time</th>
                 <th scope="col">Activity</th>
               </tr>
             </thead>
@@ -674,16 +650,16 @@
           </table>
         </section>
 
-        <!-- Day 3 -->
+        <!-- DAY 3 -->
         <section class="day-block" aria-labelledby="day3-heading">
           <div class="day-head">
-            <span class="day-badge">DAY 3</span>
-            <h2 id="day3-heading" class="day-title">December 30 (Wednesday)</h2>
+            <span class="day-badge">Day 03</span>
+            <h2 class="day-title" id="day3-heading">December 30 (Wednesday)</h2>
           </div>
           <table class="sched-table">
             <thead>
               <tr>
-                <th scope="col" class="col-time">Time</th>
+                <th scope="col">Time</th>
                 <th scope="col">Activity</th>
               </tr>
             </thead>
@@ -698,11 +674,11 @@
               </tr>
               <tr class="is-highlight">
                 <td class="col-time">8:00 &ndash; 9:30 AM</td>
-                <td class="col-activity"><span class="act-strong">&ldquo;CONVERSATIONS&rdquo;</span> <span class="act-sub">&mdash; Providing clear, biblical answers to honest questions about Christianity.</span></td>
+                <td class="col-activity"><span class="act-strong">&ldquo;CONVERSATIONS&rdquo;</span> <span class="act-sub">: Providing clear, biblical answers to honest questions about Christianity.</span></td>
               </tr>
               <tr class="is-highlight">
                 <td class="col-time">9:30 &ndash; 11:00 AM</td>
-                <td class="col-activity"><span class="act-strong">&ldquo;WHY JESUS?&rdquo;</span> <span class="act-sub">&mdash; Ministering Time &amp; Worship</span></td>
+                <td class="col-activity"><span class="act-strong">&ldquo;WHY JESUS?&rdquo;</span> <span class="act-sub">: Ministering Time &amp; Worship</span></td>
               </tr>
               <tr>
                 <td class="col-time">11:00 AM &ndash; 12:30 PM</td>
@@ -722,8 +698,8 @@
       </div>
 
       <footer class="sched-footer">
-        <span>MEGA MANILA &bull; YOUTH IGNITE 2026</span>
-        <span class="footer-verse">MATTHEW 28:19&ndash;20</span>
+        <span>Mega Manila &middot; Youth Ignite 2026</span>
+        <span class="footer-verse">Matthew 28:19&ndash;20</span>
       </footer>
     </main>
   </div>

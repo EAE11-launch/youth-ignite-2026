@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yi-simple-sched-v1';
+const CACHE_NAME = 'yi-simple-sched-v2';
 const CORE_ASSETS = [
   './',
   './index.html'
