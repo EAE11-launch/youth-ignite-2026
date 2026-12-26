@@ -1,9 +1,9 @@
-const CACHE_NAME = 'yi-staff-v3';
+const CACHE_NAME = 'yi-staff-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css?v=6',
-  './app.js?v=4'
+  './app.js?v=5'
 ];
 
 self.addEventListener('install', (event) => {
