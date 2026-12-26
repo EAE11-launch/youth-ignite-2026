@@ -53,8 +53,10 @@
     });
   });
 
-  // Open Google Drive folders directly in the native Google Drive app on Android & iOS
-  // with automatic graceful fallback to the web link if the app isn't installed.
+  // Force Google Drive folders to open directly inside the native Google Drive app on mobile.
+  // - Android: full ACTION_VIEW Intent targeting com.google.android.apps.docs (no web fallback override)
+  // - iOS: valid RFC-3986 googledrive://drive.google.com/... direct href (no JS redirect/timeout overriding the app prompt)
+  // - Desktop: keeps standard https://drive.google.com/... link in a new tab
   const ua = navigator.userAgent || '';
   const isAndroid = /Android/i.test(ua);
   const isIOS =
@@ -65,47 +67,18 @@
     const folderId = link.getAttribute('data-drive-folder');
     if (!folderId) return;
 
-    const webUrl = `https://drive.google.com/drive/folders/${folderId}?usp=sharing`;
-
     if (isAndroid) {
-      const fallback = encodeURIComponent(webUrl);
       const intentUrl =
         `intent://drive.google.com/drive/folders/${folderId}` +
-        `#Intent;scheme=https;package=com.google.android.apps.docs;` +
-        `S.browser_fallback_url=${fallback};end`;
+        `#Intent;scheme=https;action=android.intent.action.VIEW;` +
+        `category=android.intent.category.BROWSABLE;` +
+        `package=com.google.android.apps.docs;end`;
       link.setAttribute('href', intentUrl);
       link.removeAttribute('target');
     } else if (isIOS) {
-      const appUrl = `googledrive://https://drive.google.com/drive/folders/${folderId}`;
+      const appUrl = `googledrive://drive.google.com/drive/folders/${folderId}`;
+      link.setAttribute('href', appUrl);
       link.removeAttribute('target');
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        let leftPage = false;
-        const onLeave = () => {
-          leftPage = true;
-          clearTimeout(fallbackTimer);
-          document.removeEventListener('visibilitychange', onVis);
-          window.removeEventListener('pagehide', onLeave);
-          window.removeEventListener('blur', onLeave);
-        };
-        const onVis = () => {
-          if (document.hidden) onLeave();
-        };
-        document.addEventListener('visibilitychange', onVis);
-        window.addEventListener('pagehide', onLeave);
-        window.addEventListener('blur', onLeave);
-
-        const fallbackTimer = setTimeout(() => {
-          document.removeEventListener('visibilitychange', onVis);
-          window.removeEventListener('pagehide', onLeave);
-          window.removeEventListener('blur', onLeave);
-          if (!leftPage && !document.hidden) {
-            window.location.href = webUrl;
-          }
-        }, 1400);
-
-        window.location.href = appUrl;
-      });
     }
   });
 })();
