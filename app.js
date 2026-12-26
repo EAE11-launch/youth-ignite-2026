@@ -898,3 +898,18 @@ function init() {
 }
 
 init();
+
+// Activate preloaded Google Fonts without blocking initial render
+(function loadNonBlockingFonts() {
+  const gf = document.getElementById('gfonts');
+  if (gf && gf.rel !== 'stylesheet') {
+    gf.rel = 'stylesheet';
+  }
+})();
+
+// Register offline-first Service Worker for instant 0ms repeat opens
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
