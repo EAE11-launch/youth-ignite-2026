@@ -77,6 +77,7 @@
 
   const modal = document.getElementById('drive-safe-modal');
   const modalGo = document.getElementById('drive-modal-go');
+  const modalCopy = document.getElementById('drive-modal-copy');
   const modalCancel = document.getElementById('drive-modal-cancel');
 
   function closeModal() {
@@ -85,6 +86,22 @@
 
   if (modal && modalGo) {
     if (modalCancel) modalCancel.addEventListener('click', closeModal);
+    if (modalCopy) {
+      let copyResetTimer = null;
+      const copyLabel = modalCopy.querySelector('span');
+      modalCopy.addEventListener('click', async () => {
+        const url = modalCopy.getAttribute('data-drive-copy');
+        if (!url) return;
+        await copyText(url, 'Vids.YI Drive link copied!');
+        if (copyLabel) {
+          copyLabel.textContent = 'Copied!';
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => {
+            copyLabel.textContent = 'Copy Link';
+          }, 1800);
+        }
+      });
+    }
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
     });
@@ -101,6 +118,7 @@
     const folderId = link.getAttribute('data-drive-folder');
     if (!folderId) return;
 
+    const webUrl = `https://drive.google.com/drive/folders/${folderId}?usp=sharing`;
     const targetHref = buildDriveHref(folderId);
     link.setAttribute('href', targetHref);
     if (isAndroid || isIOS) link.removeAttribute('target');
@@ -109,6 +127,7 @@
       link.addEventListener('click', (e) => {
         e.preventDefault();
         modalGo.setAttribute('href', targetHref);
+        if (modalCopy) modalCopy.setAttribute('data-drive-copy', webUrl);
         if (isAndroid || isIOS) {
           modalGo.removeAttribute('target');
         } else {

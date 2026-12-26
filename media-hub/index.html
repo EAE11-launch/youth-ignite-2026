@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div class="poster-bg" aria-hidden="true">
@@ -310,7 +310,7 @@
       </div>
       <h3 id="drive-modal-title">OPENING VIDS.YI IN DRIVE</h3>
       <p class="drive-modal-lead">
-        Hey team! This will take you straight to our <strong>Vids.YI</strong> folder in <strong>Google Drive</strong> so you can grab outros or upload your clips &amp; photos easily.
+        Hello guys! This will take you straight to our <strong>Vids.YI</strong> folder in <strong>Google Drive</strong> so you can grab outros or upload your clips &amp; photos easily.
       </p>
       <div class="drive-modal-assure">
         Everything goes straight through your <strong>Google Drive</strong> app &mdash; nothing gets sent to or stored on this page. If your phone asks <em>&ldquo;Open in Drive?&rdquo;</em>, just tap <strong>Open</strong>!
@@ -326,7 +326,21 @@
           <span>Open Google Drive</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
-        <button type="button" class="drive-modal-cancel" id="drive-modal-cancel">Go Back</button>
+        <div class="drive-modal-sub-actions">
+          <button
+            type="button"
+            class="drive-modal-copy"
+            id="drive-modal-copy"
+            data-drive-copy="https://drive.google.com/drive/folders/1owcn4ECl-QCqmMU_BLcYJdtkh7zEI6YT?usp=sharing"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Link</span>
+          </button>
+          <button type="button" class="drive-modal-cancel" id="drive-modal-cancel">Go Back</button>
+        </div>
       </div>
     </div>
   </div>
@@ -335,6 +349,6 @@
     Copied!
   </div>
 
-  <script src="./hub.js?v=3"></script>
+  <script src="./hub.js?v=4"></script>
 </body>
 </html>

@@ -520,17 +520,35 @@ body {
   filter: brightness(1.08);
 }
 
+.drive-modal-sub-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.drive-modal-copy,
 .drive-modal-cancel {
   width: 100%;
-  padding: 11px 16px;
+  padding: 11px 14px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: #b7c6db;
+  background: rgba(255, 255, 255, 0.05);
+  color: #cfe0f4;
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.drive-modal-copy:hover {
+  background: rgba(8, 196, 232, 0.14);
+  border-color: rgba(8, 196, 232, 0.45);
+  color: #ffffff;
 }
 
 .drive-modal-cancel:hover {
