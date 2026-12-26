@@ -52,4 +52,60 @@
       if (url) copyText(url, 'Link copied!');
     });
   });
+
+  // Open Google Drive folders directly in the native Google Drive app on Android & iOS
+  // with automatic graceful fallback to the web link if the app isn't installed.
+  const ua = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(ua);
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  document.querySelectorAll('[data-drive-folder]').forEach((link) => {
+    const folderId = link.getAttribute('data-drive-folder');
+    if (!folderId) return;
+
+    const webUrl = `https://drive.google.com/drive/folders/${folderId}?usp=sharing`;
+
+    if (isAndroid) {
+      const fallback = encodeURIComponent(webUrl);
+      const intentUrl =
+        `intent://drive.google.com/drive/folders/${folderId}` +
+        `#Intent;scheme=https;package=com.google.android.apps.docs;` +
+        `S.browser_fallback_url=${fallback};end`;
+      link.setAttribute('href', intentUrl);
+      link.removeAttribute('target');
+    } else if (isIOS) {
+      const appUrl = `googledrive://https://drive.google.com/drive/folders/${folderId}`;
+      link.removeAttribute('target');
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        let leftPage = false;
+        const onLeave = () => {
+          leftPage = true;
+          clearTimeout(fallbackTimer);
+          document.removeEventListener('visibilitychange', onVis);
+          window.removeEventListener('pagehide', onLeave);
+          window.removeEventListener('blur', onLeave);
+        };
+        const onVis = () => {
+          if (document.hidden) onLeave();
+        };
+        document.addEventListener('visibilitychange', onVis);
+        window.addEventListener('pagehide', onLeave);
+        window.addEventListener('blur', onLeave);
+
+        const fallbackTimer = setTimeout(() => {
+          document.removeEventListener('visibilitychange', onVis);
+          window.removeEventListener('pagehide', onLeave);
+          window.removeEventListener('blur', onLeave);
+          if (!leftPage && !document.hidden) {
+            window.location.href = webUrl;
+          }
+        }, 1400);
+
+        window.location.href = appUrl;
+      });
+    }
+  });
 })();
