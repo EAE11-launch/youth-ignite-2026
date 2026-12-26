@@ -1,24 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <radialGradient id="bgOrange" cx="18%" cy="46%" r="68%">
-      <stop offset="0%" stop-color="#C94A08" stop-opacity="0.92" />
-      <stop offset="55%" stop-color="#4A1A05" stop-opacity="0.55" />
+    <radialGradient id="bgOrange" cx="16%" cy="44%" r="68%">
+      <stop offset="0%" stop-color="#D4500A" stop-opacity="0.94" />
+      <stop offset="55%" stop-color="#4A1A05" stop-opacity="0.56" />
       <stop offset="100%" stop-color="#05070A" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="bgCyan" cx="84%" cy="54%" r="68%">
-      <stop offset="0%" stop-color="#0688AC" stop-opacity="0.9" />
-      <stop offset="55%" stop-color="#043347" stop-opacity="0.52" />
+    <radialGradient id="bgCyan" cx="84%" cy="56%" r="68%">
+      <stop offset="0%" stop-color="#068EB2" stop-opacity="0.92" />
+      <stop offset="55%" stop-color="#043347" stop-opacity="0.54" />
       <stop offset="100%" stop-color="#05070A" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF8C42" stop-opacity="0.9" />
-      <stop offset="50%" stop-color="#8FA8B8" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#14D0F2" stop-opacity="0.9" />
+      <stop offset="0%" stop-color="#FF8C42" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#8FA8B8" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#14D0F2" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B1A" />
+      <stop offset="50%" stop-color="#FFA454" />
+      <stop offset="100%" stop-color="#08C4E8" />
+    </linearGradient>
+    <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#B8F4FF" />
     </linearGradient>
     <linearGradient id="arcGrad" x1="15%" y1="50%" x2="85%" y2="50%">
-      <stop offset="0%" stop-color="#FF8838" stop-opacity="0.25" />
-      <stop offset="50%" stop-color="#DDE6EE" stop-opacity="0.7" />
-      <stop offset="100%" stop-color="#0EC8EB" stop-opacity="0.25" />
+      <stop offset="0%" stop-color="#FF8838" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#E6EFF6" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#0EC8EB" stop-opacity="0.28" />
     </linearGradient>
   </defs>
 
@@ -28,34 +37,43 @@
   <rect x="14" y="14" width="484" height="484" rx="108" fill="url(#bgCyan)" />
   <rect x="18" y="18" width="476" height="476" rx="104" stroke="url(#borderGrad)" stroke-width="10" />
 
-  <!-- Subtle Compass Arc -->
-  <path d="M 96 250 A 160 160 0 0 1 416 250" stroke="url(#arcGrad)" stroke-width="7" stroke-linecap="round" />
+  <!-- Subtle Broadcast / Compass Arc -->
+  <path d="M 104 206 A 152 152 0 0 1 408 206" stroke="url(#arcGrad)" stroke-width="6.5" stroke-linecap="round" />
 
-  <!-- Split-Lit Compass Spire -->
-  <polygon points="256,64 256,250 220,224" fill="#FF6B1A" />
-  <polygon points="256,64 292,224 256,250" fill="#08C4E8" />
+  <!-- Split-Lit Youth Ignite Compass Spire -->
+  <polygon points="256,56 256,162 230,144" fill="#FF6B1A" />
+  <polygon points="256,56 282,144 256,162" fill="#08C4E8" />
 
-  <!-- Interlocking Momentum Mark (Fire Orange + Electric Cyan) -->
-  <g transform="translate(22, 66)">
-    <rect
-      x="114"
-      y="92"
-      width="186"
-      height="128"
-      rx="26"
-      transform="skewX(-18) translate(42, 0)"
-      stroke="#FF6B1A"
-      stroke-width="26"
-    />
-    <rect
-      x="208"
-      y="168"
-      width="186"
-      height="128"
-      rx="26"
-      transform="skewX(-18) translate(68, 0)"
-      stroke="#08C4E8"
-      stroke-width="26"
-    />
-  </g>
+  <!-- Back Interlocking Momentum Frame (Fire Orange — shifted upper-left) -->
+  <rect
+    x="84"
+    y="168"
+    width="244"
+    height="168"
+    rx="30"
+    fill="rgba(255, 107, 26, 0.14)"
+    stroke="#FF6B1A"
+    stroke-width="20"
+  />
+
+  <!-- Front Media Screen Frame (Electric Cyan — shifted lower-right, overlapping) -->
+  <rect
+    x="176"
+    y="214"
+    width="252"
+    height="174"
+    rx="30"
+    fill="#070C13"
+    stroke="#08C4E8"
+    stroke-width="20"
+  />
+
+  <!-- Media Play Emblem inside Front Screen -->
+  <polygon points="274,258 274,344 352,301" fill="url(#playGrad)" />
+
+  <!-- Small Live / Broadcast Status Dot -->
+  <circle cx="216" cy="254" r="10" fill="#FF6B1A" />
+
+  <!-- Clean Horizon Accent Bar -->
+  <rect x="128" y="428" width="256" height="10" rx="5" fill="url(#screenGrad)" opacity="0.92" />
 </svg>
