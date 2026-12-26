@@ -366,7 +366,7 @@ code {
   margin-bottom: 26px;
 }
 
-.personal-note strong:first-child {
+.personal-note > strong:first-child {
   display: block;
   font-family: var(--font-geo);
   font-size: 0.84rem;
